@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بانگهێشتنامەی ئاهەنگ — ئاوێستە &amp; محمد</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #f7f3ee;
+      color: #2b2623;
+      text-align: center;
+    }
+    #envelope-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #efe7dc;
+      padding: 20px;
+      box-sizing: border-box;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    #envelope-screen.opening {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    .envelope-box {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fffdf9, #f3e8d8);
+      border: 2px solid #d4b895;
+      padding: 36px 20px;
+      box-sizing: border-box;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+    }
+    .envelope-seal {
+      width: 74px;
+      height: 74px;
+      line-height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #8c6239;
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 6px 14px rgba(140, 98, 57, 0.35);
+    }
+    .envelope-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #5c3d20;
+      margin: 6px 0;
+    }
+    .envelope-sub {
+      font-size: 14px;
+      color: #7c6855;
+      margin: 0;
+    }
+    .open-btn {
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: #8c6239;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 22px;
+      box-shadow: 0 6px 16px rgba(140, 98, 57, 0.3);
+    }
+    #invitation-content {
+      display: none;
+      padding: 30px 16px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+    .countdown {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    input, select, button.submit-btn {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button.submit-btn {
+      background: #8c6239;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="envelope-screen">
+    <h2>بەخێربێن بۆ بانگهێشتنامەکەمان</h2>
+    <p>بۆ کردنەوەی کارتەکە لەسەر زەرفەکە یان دوگمەکە بدە</p>
+
+    <div class="envelope-box" onclick="openCard()">
+      <div class="envelope-seal">A &amp; M</div>
+      <div class="envelope-title">ئاوێستە &amp; محمد</div>
+      <p class="envelope-sub">بانگهێشتنامەی تایبەتی ئاهەنگ</p>
+    </div>
+
+    <button class="open-btn" onclick="openCard()">کردنەوەی بانگهێشتنامە ✉️</button>
+  </div>
+
+  <div id="invitation-content">
+    <div class="card">
+      <h1>ئاوێستە &amp; محمد</h1>
+      <p>بە خۆشحاڵییەوە بانگهێشتتان دەکەین بۆ بەشداریکردن لە ئاهەنگەکەمان</p>
+      <p><strong>ڕێکەوت:</strong> ٢٠٢٦/١٢/١٢ — کاتژمێر ٢:٠٠</p>
+    </div>
+
+    <div class="card">
+      <h3>کاتی ماوە تا ئاهەنگ</h3>
+      <div class="countdown" id="countdown">
+        <div><span id="days">0</span><br>ڕۆژ</div>
+        <div><span id="hours">0</span><br>کاتژمێر</div>
+        <div><span id="minutes">0</span><br>خولەک</div>
+        <div><span id="seconds">0</span><br>چرکە</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>شوێنی ئاهەنگ</h3>
+      <p>قەڵادزێ — باخ نزیک پڕۆژەی ئاوی قەڵادزێ</p>
+      <a href="https://maps.google.com" target="_blank">کردنەوەی نەخشە (Google Maps)</a>
+    </div>
+
+    <div class="card">
+      <h3>وەڵامدانەوەی بانگهێشت (RSVP)</h3>
+      <form onsubmit="sendToWhatsapp(event)">
+        <input type="text" id="guestName" placeholder="ناوی سیانیت" required />
+        <input type="number" id="guestCount" placeholder="ژمارەی کەسەکان" min="1" value="1" required />
+        <select id="guestStatus">
+          <option value="ئامادە دەبم">ئامادە دەبم</option>
+          <option value="بەداخەوە ناتوانم ئامادە بم">بەداخەوە ناتوانم ئامادە بم</option>
+        </select>
+        <button type="submit" class="submit-btn">ناردنی وەڵام بۆ واتسئەپ</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openCard() {
+      const screen = document.getElementById("envelope-screen");
+      const content = document.getElementById("invitation-content");
+
+      screen.classList.add("opening");
+
+      setTimeout(() => {
+        screen.style.display = "none";
+        content.style.display = "block";
+      }, 450);
+    }
+
+    const targetDate = new Date("2026-12-12T14:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff > 0) {
+        document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        document.getElementById("minutes").innerText = Math.floor((diff / (1000 * 60)) % 60);
+        document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
+      }
+    }, 1000);
+
+    function sendToWhatsapp(e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value;
+      const count = document.getElementById("guestCount").value;
+      const status = document.getElementById("guestStatus").value;
+      const phone = "9647500000000";
+      const text = `سڵاو، وەڵامی بانگهێشتنامە (ئاوێستە و محمد):\nناو: ${name}\nژمارەی کەس: ${count}\nدۆخ: ${status}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+  </script>
+</body>
+</html>
